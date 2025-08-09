@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeLocationFilters();
     initializeScrollAnimations();
     initializeAnalytics();
-    
+    initializeFormSubmission();
+
     // Set minimum date for date inputs to today
     setMinimumDates();
     
@@ -396,6 +397,49 @@ function initializeAnalytics() {
             const buttonText = this.textContent.trim();
             trackEvent('cta', 'click', buttonText);
         });
+    });
+}
+
+// Handle contact form submission
+async function initializeFormSubmission() {
+    const form = document.getElementById('hero-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form)
+            });
+            const data = await response.json();
+
+            if (response.ok && data.status === 'success') {
+                form.reset();
+                if (typeof showToast === 'function') {
+                    showToast('Your pest control inquiry has been sent successfully!', 'success');
+                }
+                trackEvent('form', 'submit', 'success');
+            } else {
+                const message = data.message || 'An error occurred while sending your message.';
+                throw new Error(message);
+            }
+        } catch (error) {
+            if (typeof showToast === 'function') {
+                showToast(error.message || 'We could not send your message right now. Please call us.', 'error');
+            }
+            trackEvent('form', 'submit', 'error');
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
+        }
     });
 }
 
