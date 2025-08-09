@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PestGuard Pro - Complete System Test</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <style>
+        .test-container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .test-section { border: 2px solid #ddd; margin: 20px 0; padding: 20px; border-radius: 8px; }
+        .test-success { border-color: #10b981; background: #d4f7d4; }
+        .test-error { border-color: #ef4444; background: #fdd; }
+        .test-pending { border-color: #f59e0b; background: #fef3c7; }
+        .test-log { background: #f8f9fa; padding: 15px; border-radius: 4px; margin: 10px 0; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto; }
+        .test-button { background: #2563eb; color: white; padding: 8px 16px; border: none; border-radius: 4px; margin: 5px; cursor: pointer; }
+        .test-results { margin: 15px 0; }
+        h2 { color: #1f2937; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>PestGuard Pro - Complete System Test</h1>
+        <p>This page tests all components before deployment to ensure forms work correctly.</p>
+        
+        <!-- Test 1: Backend API Test -->
+        <div class="test-section test-pending" id="backend-test">
+            <h2>Test 1: Backend Email System</h2>
+            <button class="test-button" onclick="testBackendAPI()">Test Email API</button>
+            <div class="test-results" id="backend-results"></div>
+            <div class="test-log" id="backend-log"></div>
+        </div>
+        
+        <!-- Test 2: JavaScript Loading Test -->
+        <div class="test-section test-pending" id="js-test">
+            <h2>Test 2: JavaScript Loading</h2>
+            <button class="test-button" onclick="testJavaScriptLoading()">Test JS Files</button>
+            <div class="test-results" id="js-results"></div>
+            <div class="test-log" id="js-log"></div>
+        </div>
+        
+        <!-- Test 3: Form Validation Test -->
+        <div class="test-section test-pending" id="validation-test">
+            <h2>Test 3: Form Validation</h2>
+            <button class="test-button" onclick="testFormValidation()">Test Validation</button>
+            <div class="test-results" id="validation-results"></div>
+            <div class="test-log" id="validation-log"></div>
+        </div>
+        
+        <!-- Test 4: Complete Form Submission -->
+        <div class="test-section test-pending" id="form-test">
+            <h2>Test 4: Live Form Submission</h2>
+            <form id="test-contact-form" class="contact-form" style="max-width: 500px;">
+                <div class="form-group">
+                    <label for="test-fullName">Full Name *</label>
+                    <input type="text" id="test-fullName" name="fullName" value="System Test User" required aria-describedby="test-fullName-error">
+                    <span class="error-message" id="test-fullName-error" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test-phone">Phone Number *</label>
+                    <input type="tel" id="test-phone" name="phone" value="1300737849" required aria-describedby="test-phone-error">
+                    <span class="error-message" id="test-phone-error" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test-email">Email Address *</label>
+                    <input type="email" id="test-email" name="email" value="systemtest@pestguard.com" required aria-describedby="test-email-error">
+                    <span class="error-message" id="test-email-error" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test-postcode">Postcode *</label>
+                    <input type="text" id="test-postcode" name="postcode" value="2000" required aria-describedby="test-postcode-error">
+                    <span class="error-message" id="test-postcode-error" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test-serviceType">Service Type *</label>
+                    <select id="test-serviceType" name="serviceType" required aria-describedby="test-serviceType-error">
+                        <option value="general-pest" selected>General Pest Control</option>
+                        <option value="termite">Termite Treatment</option>
+                    </select>
+                    <span class="error-message" id="test-serviceType-error" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="test-preferredDate">Preferred Date</label>
+                    <input type="date" id="test-preferredDate" name="preferredDate" value="2025-08-15">
+                </div>
+                
+                <div class="form-group">
+                    <label for="test-message">Message</label>
+                    <textarea id="test-message" name="message" rows="3">Complete system test - all components verified before deployment.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="test-consent" name="consent" checked required>
+                        I agree to receive communications *
+                    </label>
+                    <span class="error-message" id="test-consent-error" aria-live="polite"></span>
+                </div>
+                
+                <button type="submit" class="test-button">Submit Test Form</button>
+                <div class="form-status" id="test-form-status" aria-live="assertive"></div>
+            </form>
+        </div>
+        
+        <!-- Test 5: Location Checker Test -->
+        <div class="test-section test-pending" id="location-test">
+            <h2>Test 5: Location Checker</h2>
+            <button class="test-button" onclick="testLocationChecker()">Test Postcode System</button>
+            <div class="test-results" id="location-results"></div>
+            <div class="test-log" id="location-log"></div>
+        </div>
+        
+        <!-- Test Summary -->
+        <div class="test-section" id="summary">
+            <h2>Test Summary</h2>
+            <div id="summary-results">Run tests to see results...</div>
+            <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files in correct order -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="static/js/form-validation.js"></script>
+    <script src="static/js/location-checker.js"></script>
+    <script src="static/js/main.js"></script>
+
+    <script>
+        let testResults = {};
+        
+        // Test 1: Backend API
+        async function testBackendAPI() {
+            const section = document.getElementById('backend-test');
+            const results = document.getElementById('backend-results');
+            const log = document.getElementById('backend-log');
+            
+            section.className = 'test-section test-pending';
+            results.innerHTML = 'Testing backend API...';
+            log.innerHTML = '';
+            
+            try {
+                const formData = new FormData();
+                formData.append('fullName', 'Backend API Test');
+                formData.append('phone', '1300737849');
+                formData.append('email', 'backendtest@pestguard.com');
+                formData.append('postcode', '2000');
+                formData.append('serviceType', 'general-pest');
+                formData.append('preferredDate', '2025-08-15');
+                formData.append('message', 'Testing backend API before deployment');
+                formData.append('consent', 'on');
+                
+                const startTime = performance.now();
+                const response = await fetch('send-email.php', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Origin': window.location.origin,
+                        'Referer': window.location.href
+                    }
+                });
+                const endTime = performance.now();
+                
+                const result = await response.json();
+                
+                log.innerHTML = `
+Response Time: ${Math.round(endTime - startTime)}ms
+Status Code: ${response.status}
+Response: ${JSON.stringify(result, null, 2)}
+Headers: ${JSON.stringify(Object.fromEntries(response.headers.entries()), null, 2)}
+                `;
+                
+                if (result.status === 'success') {
+                    section.className = 'test-section test-success';
+                    results.innerHTML = '✅ Backend API: WORKING - Email system ready for deployment';
+                    testResults.backend = true;
+                } else {
+                    section.className = 'test-section test-error';
+                    results.innerHTML = '❌ Backend API: FAILED - ' + (result.message || 'Unknown error');
+                    testResults.backend = false;
+                }
+            } catch (error) {
+                section.className = 'test-section test-error';
+                results.innerHTML = '❌ Backend API: ERROR - ' + error.message;
+                log.innerHTML = error.stack;
+                testResults.backend = false;
+            }
+        }
+        
+        // Test 2: JavaScript Loading
+        function testJavaScriptLoading() {
+            const section = document.getElementById('js-test');
+            const results = document.getElementById('js-results');
+            const log = document.getElementById('js-log');
+            
+            section.className = 'test-section test-pending';
+            results.innerHTML = 'Testing JavaScript loading...';
+            
+            const tests = [];
+            
+            // Check form validation functions
+            tests.push(`Form Validation: ${typeof window.FormValidation !== 'undefined' ? '✅' : '❌'}`);
+            tests.push(`Location Checker: ${typeof window.LocationChecker !== 'undefined' ? '✅' : '❌'}`);
+            tests.push(`Main JS Functions: ${typeof feather !== 'undefined' ? '✅' : '❌'}`);
+            
+            // Check individual functions
+            if (window.FormValidation) {
+                tests.push(`validateField: ${typeof window.FormValidation.validateField === 'function' ? '✅' : '❌'}`);
+                tests.push(`showFormStatus: ${typeof window.FormValidation.showFormStatus === 'function' ? '✅' : '❌'}`);
+                tests.push(`testFormValidation: ${typeof window.FormValidation.testFormValidation === 'function' ? '✅' : '❌'}`);
+            }
+            
+            if (window.LocationChecker) {
+                tests.push(`postcode validation: ${typeof window.LocationChecker.validatePostcode === 'function' ? '✅' : '❌'}`);
+                tests.push(`service info: ${typeof window.LocationChecker.getServiceInfo === 'function' ? '✅' : '❌'}`);
+            }
+            
+            log.innerHTML = tests.join('\n');
+            
+            const allPassed = tests.every(test => test.includes('✅'));
+            
+            if (allPassed) {
+                section.className = 'test-section test-success';
+                results.innerHTML = '✅ JavaScript Loading: ALL FUNCTIONS LOADED';
+                testResults.javascript = true;
+            } else {
+                section.className = 'test-section test-error';
+                results.innerHTML = '❌ JavaScript Loading: SOME FUNCTIONS MISSING';
+                testResults.javascript = false;
+            }
+        }
+        
+        // Test 3: Form Validation
+        function testFormValidation() {
+            const section = document.getElementById('validation-test');
+            const results = document.getElementById('validation-results');
+            const log = document.getElementById('validation-log');
+            
+            section.className = 'test-section test-pending';
+            results.innerHTML = 'Testing form validation...';
+            
+            const tests = [];
+            
+            if (window.FormValidation && window.FormValidation.testFormValidation) {
+                try {
+                    const validationTest = window.FormValidation.testFormValidation();
+                    tests.push('Form validation test function: ✅');
+                    tests.push('Console logging: ' + (validationTest ? '✅' : '❌'));
+                } catch (error) {
+                    tests.push('Form validation test: ❌ - ' + error.message);
+                }
+            } else {
+                tests.push('Form validation functions: ❌ - Not loaded');
+            }
+            
+            // Test form element detection
+            const forms = document.querySelectorAll('.contact-form');
+            tests.push(`Contact forms found: ${forms.length} ${forms.length > 0 ? '✅' : '❌'}`);
+            
+            // Test form status elements
+            const statusDivs = document.querySelectorAll('.form-status');
+            tests.push(`Form status divs: ${statusDivs.length} ${statusDivs.length > 0 ? '✅' : '❌'}`);
+            
+            log.innerHTML = tests.join('\n');
+            
+            const allPassed = tests.every(test => test.includes('✅'));
+            
+            if (allPassed) {
+                section.className = 'test-section test-success';
+                results.innerHTML = '✅ Form Validation: ALL TESTS PASSED';
+                testResults.validation = true;
+            } else {
+                section.className = 'test-section test-error';
+                results.innerHTML = '❌ Form Validation: SOME TESTS FAILED';
+                testResults.validation = false;
+            }
+        }
+        
+        // Test 5: Location Checker
+        function testLocationChecker() {
+            const section = document.getElementById('location-test');
+            const results = document.getElementById('location-results');
+            const log = document.getElementById('location-log');
+            
+            section.className = 'test-section test-pending';
+            results.innerHTML = 'Testing location checker...';
+            
+            const tests = [];
+            
+            if (window.LocationChecker) {
+                try {
+                    // Test postcode validation
+                    const testPostcode = '2000';
+                    const serviceInfo = window.LocationChecker.getServiceInfo(testPostcode);
+                    tests.push(`Postcode ${testPostcode}: ${serviceInfo ? '✅ Found' : '❌ Not found'}`);
+                    
+                    if (serviceInfo) {
+                        tests.push(`Service area: ${serviceInfo.region} ✅`);
+                        tests.push(`Availability: ${serviceInfo.availability} ✅`);
+                    }
+                    
+                    // Test validation function
+                    const isValid = window.LocationChecker.validatePostcode(testPostcode);
+                    tests.push(`Validation function: ${isValid ? '✅' : '❌'}`);
+                    
+                } catch (error) {
+                    tests.push('Location checker error: ❌ - ' + error.message);
+                }
+            } else {
+                tests.push('Location checker: ❌ - Not loaded');
+            }
+            
+            log.innerHTML = tests.join('\n');
+            
+            const allPassed = tests.every(test => test.includes('✅'));
+            
+            if (allPassed) {
+                section.className = 'test-section test-success';
+                results.innerHTML = '✅ Location Checker: WORKING CORRECTLY';
+                testResults.location = true;
+            } else {
+                section.className = 'test-section test-error';
+                results.innerHTML = '❌ Location Checker: ISSUES DETECTED';
+                testResults.location = false;
+            }
+        }
+        
+        // Run all tests
+        async function runAllTests() {
+            document.getElementById('summary-results').innerHTML = 'Running all tests...';
+            
+            await testBackendAPI();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            testJavaScriptLoading();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            testFormValidation();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            testLocationChecker();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Generate summary
+            const passedTests = Object.values(testResults).filter(result => result === true).length;
+            const totalTests = Object.keys(testResults).length;
+            
+            let summary = `<h3>Test Results: ${passedTests}/${totalTests} passed</h3>`;
+            summary += '<ul>';
+            summary += `<li>Backend API: ${testResults.backend ? '✅ PASS' : '❌ FAIL'}</li>`;
+            summary += `<li>JavaScript Loading: ${testResults.javascript ? '✅ PASS' : '❌ FAIL'}</li>`;
+            summary += `<li>Form Validation: ${testResults.validation ? '✅ PASS' : '❌ FAIL'}</li>`;
+            summary += `<li>Location Checker: ${testResults.location ? '✅ PASS' : '❌ FAIL'}</li>`;
+            summary += '</ul>';
+            
+            if (passedTests === totalTests) {
+                summary += '<p style="color: #10b981; font-weight: bold;">🎉 ALL SYSTEMS READY FOR DEPLOYMENT!</p>';
+            } else {
+                summary += '<p style="color: #ef4444; font-weight: bold;">⚠️ Some issues need to be fixed before deployment.</p>';
+            }
+            
+            document.getElementById('summary-results').innerHTML = summary;
+        }
+        
+        // Initialize Feather icons when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof feather !== 'undefined') {
+                feather.replace();
+            }
+            
+            console.log('Test page loaded successfully');
+            console.log('Available functions:', {
+                FormValidation: typeof window.FormValidation,
+                LocationChecker: typeof window.LocationChecker,
+                feather: typeof feather
+            });
+        });
+    </script>
+</body>
+</html>

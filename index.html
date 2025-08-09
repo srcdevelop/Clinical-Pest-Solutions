@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PestGuard Pro - Professional Pest Control Services | Sydney Metro</title>
+    <meta name="description" content="Professional pest control services across Sydney Metro. Licensed technicians, child & pet safe treatments, same-day service. Get your free quote today.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="PestGuard Pro - Professional Pest Control Services">
+    <meta property="og:description" content="Licensed pest control experts serving Sydney Metro. Safe, effective treatments with same-day service available.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pestguardpro.com.au">
+    <meta property="og:image" content="https://pestguardpro.com.au/og-image.jpg">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "PestGuard Pro",
+        "description": "Professional pest control services",
+        "url": "https://pestguardpro.com.au",
+        "telephone": "1300 737 849",
+        "email": "hello@pestguardpro.com.au",
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "NSW",
+            "addressCountry": "AU"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -33.8688,
+            "longitude": 151.2093
+        },
+        "openingHours": "Mo-Sa 08:00-18:00",
+        "priceRange": "$$",
+        "areaServed": ["Sydney Metro", "Western Sydney", "Northern Beaches", "Eastern Suburbs", "Inner West", "North Shore", "Southern Sydney"]
+    }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/components.css">
+</head>
+<body>
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1 class="logo">PestGuard Pro</h1>
+            </div>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#home" role="menuitem">Home</a></li>
+                <li role="none"><a href="#about" role="menuitem">About</a></li>
+                <li role="none"><a href="#services" role="menuitem">Services</a></li>
+                <li role="none"><a href="#blogs" role="menuitem">Blogs</a></li>
+                <li role="none"><a href="#locations" role="menuitem">Locations</a></li>
+                <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section hero-section" aria-labelledby="hero-heading">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Contact Form Column -->
+                    <div class="hero-form-column">
+                        <div class="form-container">
+                            <h2 id="hero-heading" class="form-title">Get Your Free Pest Inspection</h2>
+                            <p class="form-subtitle">Fast, effective, and safe pest control solutions</p>
+                            
+                            <form id="hero-form" class="contact-form" action="send-email.php" method="POST" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="fullName">Full Name *</label>
+                                        <input type="text" id="fullName" name="fullName" required aria-describedby="fullName-error">
+                                        <span class="error-message" id="fullName-error" aria-live="polite"></span>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" required aria-describedby="phone-error">
+                                        <span class="error-message" id="phone-error" aria-live="polite"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email Address *</label>
+                                        <input type="email" id="email" name="email" required aria-describedby="email-error">
+                                        <span class="error-message" id="email-error" aria-live="polite"></span>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="postcode">Suburb or Postcode *</label>
+                                        <input type="text" id="postcode" name="postcode" required aria-describedby="postcode-error">
+                                        <span class="error-message" id="postcode-error" aria-live="polite"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="serviceType">Service Type *</label>
+                                        <select id="serviceType" name="serviceType" required aria-describedby="serviceType-error">
+                                            <option value="">Select a service</option>
+                                            <option value="general-pest">General Pest Control</option>
+                                            <option value="termite">Termite Inspection & Treatment</option>
+                                            <option value="spider">Spider Control</option>
+                                            <option value="ant">Ant Control</option>
+                                            <option value="cockroach">Cockroach Control</option>
+                                            <option value="rodent">Rodent Control</option>
+                                            <option value="wasp">Wasp & Bee Removal</option>
+                                            <option value="flea">Flea Treatment</option>
+                                            <option value="other">Other (specify in message)</option>
+                                        </select>
+                                        <span class="error-message" id="serviceType-error" aria-live="polite"></span>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="preferredDate">Preferred Date</label>
+                                        <input type="date" id="preferredDate" name="preferredDate" aria-describedby="preferredDate-error">
+                                        <span class="error-message" id="preferredDate-error" aria-live="polite"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="3" placeholder="Tell us about your pest problem..."></textarea>
+                                </div>
+                                
+                                <div class="form-group checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                                        <span class="checkbox-custom"></span>
+                                        I agree to receive communications and understand the privacy policy *
+                                    </label>
+                                    <span class="error-message" id="consent-error" aria-live="polite"></span>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i data-feather="calendar"></i>
+                                        Book Free Inspection
+                                    </button>
+                                    <a href="tel:1300737849" class="btn btn-secondary">
+                                        <i data-feather="phone"></i>
+                                        Call Now
+                                    </a>
+                                </div>
+                                
+                                <div class="form-status" id="form-status" aria-live="assertive"></div>
+                            </form>
+                            
+                            <div class="quick-links">
+                                <a href="#about" class="quick-link">Learn About Us</a>
+                                <a href="#services" class="quick-link">View All Services</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Info Panel Column -->
+                    <div class="hero-info-column">
+                        <div class="info-panel">
+                            <h3 class="info-headline">Sydney's Most Trusted Pest Control Experts</h3>
+                            
+                            <div class="trust-points">
+                                <div class="trust-point">
+                                    <div class="trust-icon">
+                                        <i data-feather="shield-check"></i>
+                                    </div>
+                                    <div class="trust-content">
+                                        <h4>Licensed Technicians</h4>
+                                        <p>Fully certified and insured professionals</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="trust-point">
+                                    <div class="trust-icon">
+                                        <i data-feather="heart"></i>
+                                    </div>
+                                    <div class="trust-content">
+                                        <h4>Child & Pet Safe</h4>
+                                        <p>Eco-friendly treatments safe for families</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="trust-point">
+                                    <div class="trust-icon">
+                                        <i data-feather="clock"></i>
+                                    </div>
+                                    <div class="trust-content">
+                                        <h4>Same Day Service</h4>
+                                        <p>Available in most Sydney suburbs</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <h4>Business Hours</h4>
+                                <p>Monday to Saturday: 8:00 AM - 6:00 PM</p>
+                                <p>Emergency service available 24/7</p>
+                                
+                                <div class="contact-details">
+                                    <p><strong>Phone:</strong> <a href="tel:1300737849">1300 737 849</a></p>
+                                    <p><strong>Email:</strong> <a href="mailto:hello@pestguardpro.com.au">hello@pestguardpro.com.au</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="testimonials-carousel">
+                                <h4>What Our Customers Say</h4>
+                                <div class="testimonial-slider">
+                                    <div class="testimonial active">
+                                        <p>"Excellent service! They solved our ant problem quickly and the treatment was completely safe for our pets."</p>
+                                        <cite>— Sarah M., Bondi</cite>
+                                    </div>
+                                    <div class="testimonial">
+                                        <p>"Professional team, fair pricing, and they actually guarantee their work. Highly recommend PestGuard Pro!"</p>
+                                        <cite>— Michael K., Parramatta</cite>
+                                    </div>
+                                </div>
+                                <div class="testimonial-dots">
+                                    <button class="dot active" aria-label="View testimonial 1"></button>
+                                    <button class="dot" aria-label="View testimonial 2"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section" aria-labelledby="about-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="about-heading">Why Choose PestGuard Pro</h2>
+                    <p>Over 15 years of experience protecting Sydney homes and businesses</p>
+                </div>
+                
+                <div class="about-grid">
+                    <article class="about-card">
+                        <div class="card-icon">
+                            <i data-feather="award"></i>
+                        </div>
+                        <h3>Who We Are</h3>
+                        <ul>
+                            <li>15+ years serving Sydney Metro</li>
+                            <li>Licensed with NSW Fair Trading</li>
+                            <li>Certified pest management professionals</li>
+                        </ul>
+                        <a href="/about" class="card-link">View details <i data-feather="arrow-right"></i></a>
+                    </article>
+                    
+                    <article class="about-card">
+                        <div class="card-icon">
+                            <i data-feather="shield"></i>
+                        </div>
+                        <h3>Methods & Safety</h3>
+                        <ul>
+                            <li>Latest eco-friendly treatments</li>
+                            <li>Child and pet safe applications</li>
+                            <li>Integrated pest management approach</li>
+                        </ul>
+                        <a href="/about" class="card-link">View details <i data-feather="arrow-right"></i></a>
+                    </article>
+                    
+                    <article class="about-card">
+                        <div class="card-icon">
+                            <i data-feather="check-circle"></i>
+                        </div>
+                        <h3>Guarantees & Pricing</h3>
+                        <ul>
+                            <li>6-month service guarantee</li>
+                            <li>Transparent, upfront pricing</li>
+                            <li>No hidden fees or surprises</li>
+                        </ul>
+                        <a href="/about" class="card-link">View details <i data-feather="arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section services-section" aria-labelledby="services-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="services-heading">Our Professional Services</h2>
+                    <p>Comprehensive pest control solutions for every situation</p>
+                </div>
+                
+                <div class="services-grid" id="services-grid">
+                    <!-- First 4 services (always visible) -->
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i data-feather="home"></i>
+                        </div>
+                        <h3>General Pest Control</h3>
+                        <p>Comprehensive treatment for common household pests including spiders, cockroaches, and ants.</p>
+                        <div class="service-price">From $180</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/general-pest" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i data-feather="alert-triangle"></i>
+                        </div>
+                        <h3>Termite Treatment</h3>
+                        <p>Professional termite inspection, treatment, and prevention to protect your property investment.</p>
+                        <div class="service-price">From $320</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/termite" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i data-feather="crosshair"></i>
+                        </div>
+                        <h3>Spider Control</h3>
+                        <p>Targeted spider treatment for redbacks, huntsmen, and other dangerous or nuisance species.</p>
+                        <div class="service-price">From $160</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/spider" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i data-feather="activity"></i>
+                        </div>
+                        <h3>Ant Control</h3>
+                        <p>Eliminate ant colonies with targeted baiting systems and long-lasting barrier treatments.</p>
+                        <div class="service-price">From $140</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/ant" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Additional services (hidden by default) -->
+                    <article class="service-card service-card-hidden">
+                        <div class="service-icon">
+                            <i data-feather="zap"></i>
+                        </div>
+                        <h3>Cockroach Control</h3>
+                        <p>Fast-acting cockroach elimination using gel baits and residual spray treatments.</p>
+                        <div class="service-price">From $170</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/cockroach" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <article class="service-card service-card-hidden">
+                        <div class="service-icon">
+                            <i data-feather="mouse-pointer"></i>
+                        </div>
+                        <h3>Rodent Control</h3>
+                        <p>Safe and effective mouse and rat control with ongoing monitoring and prevention.</p>
+                        <div class="service-price">From $220</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/rodent" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <article class="service-card service-card-hidden">
+                        <div class="service-icon">
+                            <i data-feather="wind"></i>
+                        </div>
+                        <h3>Wasp & Bee Removal</h3>
+                        <p>Professional removal of wasp nests and bee swarms with minimal environmental impact.</p>
+                        <div class="service-price">From $250</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/wasp-bee" class="service-link">View details</a>
+                        </div>
+                    </article>
+                    
+                    <article class="service-card service-card-hidden">
+                        <div class="service-icon">
+                            <i data-feather="droplet"></i>
+                        </div>
+                        <h3>Flea Treatment</h3>
+                        <p>Complete flea elimination for homes with pets using targeted sprays and foggers.</p>
+                        <div class="service-price">From $190</div>
+                        <div class="service-actions">
+                            <button class="btn btn-primary btn-sm">Book Inspection</button>
+                            <a href="/services/flea" class="service-link">View details</a>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="services-toggle">
+                    <button id="toggle-services" class="btn btn-outline">
+                        <span class="toggle-text">Show More Services</span>
+                        <i data-feather="chevron-down"></i>
+                    </button>
+                </div>
+                
+               
+                
+                <!-- FAQ Accordion -->
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-accordion">
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>How long does a pest control treatment take?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Most residential treatments take 45-90 minutes depending on property size and pest issues. We'll provide an estimated timeframe during booking.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>Is the treatment safe for children and pets?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Yes, we use low-toxicity, targeted treatments that are safe when applied by professionals. We'll provide specific safety instructions for your situation.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>What's included in your service guarantee?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Our 6-month guarantee covers return treatments if target pests reappear. This excludes new infestations or pest types not covered in the original service.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>Do I need to be present during treatment?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>We prefer someone to be present for access and to discuss findings, but can arrange key collection for regular customers if needed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blogs Section -->
+        <section id="blogs" class="section blogs-section" aria-labelledby="blogs-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="blogs-heading">Latest Pest Control Tips</h2>
+                    <p>Expert advice to keep your home pest-free</p>
+                </div>
+                
+                <div class="blogs-grid">
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://via.placeholder.com/400x250?text=Spider+Prevention" alt="Spider prevention tips" loading="lazy" width="400" height="250">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span class="blog-category">Prevention</span>
+                                <span class="blog-read-time">5 min read</span>
+                            </div>
+                            <h3>10 Ways to Keep Spiders Out of Your Home</h3>
+                            <p>Discover natural and effective methods to prevent spiders from entering your home, including essential oils, cleaning tips, and landscaping strategies.</p>
+                            <a href="/blog/spider-prevention-tips" class="blog-link">Read more <i data-feather="arrow-right"></i></a>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://via.placeholder.com/400x250?text=Termite+Signs" alt="Termite warning signs" loading="lazy" width="400" height="250">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span class="blog-category">Identification</span>
+                                <span class="blog-read-time">7 min read</span>
+                            </div>
+                            <h3>Early Warning Signs of Termite Activity</h3>
+                            <p>Learn to identify the subtle signs of termite activity before major damage occurs. Early detection can save thousands in repair costs.</p>
+                            <a href="/blog/termite-warning-signs" class="blog-link">Read more <i data-feather="arrow-right"></i></a>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://via.placeholder.com/400x250?text=Ant+Control" alt="Natural ant control methods" loading="lazy" width="400" height="250">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span class="blog-category">DIY Tips</span>
+                                <span class="blog-read-time">4 min read</span>
+                            </div>
+                            <h3>Natural Ant Control Methods That Actually Work</h3>
+                            <p>Explore proven natural methods to control ant infestations using common household items and eco-friendly solutions.</p>
+                            <a href="/blog/natural-ant-control" class="blog-link">Read more <i data-feather="arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="blogs-footer">
+                    <a href="/blog" class="btn btn-outline">View All Articles <i data-feather="arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section id="locations" class="section locations-section" aria-labelledby="locations-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="locations-heading">Service Areas</h2>
+                    <p>Professional pest control across Sydney Metro</p>
+                </div>
+                
+                <!-- Postcode Checker -->
+                <div class="postcode-checker">
+                    <h3>Check if we service your area</h3>
+                    <form id="postcode-form" class="postcode-form">
+                        <div class="postcode-input-group">
+                            <label for="postcode-input" class="sr-only">Enter your postcode</label>
+                            <input type="text" id="postcode-input" placeholder="Enter your postcode (e.g. 2000)" maxlength="4" pattern="[0-9]{4}">
+                            <button type="submit" class="btn btn-primary">Check Coverage</button>
+                        </div>
+                        <div id="postcode-result" class="postcode-result" aria-live="polite"></div>
+                    </form>
+                </div>
+                
+                <!-- Location Filters -->
+                <div class="location-filters">
+                    <button class="filter-btn active" data-filter="all">All Areas</button>
+                    <button class="filter-btn" data-filter="north">North</button>
+                    <button class="filter-btn" data-filter="south">South</button>
+                    <button class="filter-btn" data-filter="east">East</button>
+                    <button class="filter-btn" data-filter="west">West</button>
+                </div>
+                
+                
+                
+                <!-- Locations Grid -->
+                <div class="locations-grid" id="locations-grid">
+    <article class="location-card" data-region="east">
+        <h3>Eastern Suburbs</h3>
+        <p>Bondi, Coogee, Randwick, Maroubra, and surrounding areas</p>
+        <a href="/locations/eastern-suburbs" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+    
+    <article class="location-card" data-region="north">
+        <h3>North Shore</h3>
+        <p>Chatswood, Willoughby, Lane Cove, North Sydney, and surrounding areas</p>
+        <a href="/locations/north-shore" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+    
+    <article class="location-card" data-region="west">
+        <h3>Inner West</h3>
+        <p>Newtown, Leichhardt, Marrickville, Glebe, and surrounding areas</p>
+        <a href="/locations/inner-west" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+    
+    <article class="location-card" data-region="west">
+        <h3>Western Sydney</h3>
+        <p>Parramatta, Blacktown, Penrith, Liverpool, and surrounding areas</p>
+        <a href="/locations/western-sydney" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+    
+    <article class="location-card" data-region="north">
+        <h3>Northern Beaches</h3>
+        <p>Manly, Dee Why, Avalon, Mona Vale, and surrounding areas</p>
+        <a href="/locations/northern-beaches" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+    
+    <article class="location-card" data-region="south">
+        <h3>Southern Sydney</h3>
+        <p>Cronulla, Sutherland, Hurstville, Rockdale, and surrounding areas</p>
+        <a href="/locations/southern-sydney" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+    
+    <article class="location-card" data-region="east">
+        <h3>CBD & City Fringe</h3>
+        <p>Sydney CBD, Surry Hills, Redfern, Chippendale, and surrounding areas</p>
+        <a href="/locations/cbd-city-fringe" class="location-link">View details <i data-feather="arrow-right"></i></a>
+    </article>
+</div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="contact-heading">Get in Touch</h2>
+                    <p>Ready to solve your pest problem? Contact us today</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-container">
+                        <form id="contact-form" class="contact-form" action="send-email.php" method="POST" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-fullName">Full Name *</label>
+                                    <input type="text" id="contact-fullName" name="fullName" required aria-describedby="contact-fullName-error">
+                                    <span class="error-message" id="contact-fullName-error" aria-live="polite"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="contact-phone">Phone Number *</label>
+                                    <input type="tel" id="contact-phone" name="phone" required aria-describedby="contact-phone-error">
+                                    <span class="error-message" id="contact-phone-error" aria-live="polite"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address *</label>
+                                    <input type="email" id="contact-email" name="email" required aria-describedby="contact-email-error">
+                                    <span class="error-message" id="contact-email-error" aria-live="polite"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="contact-postcode">Suburb or Postcode *</label>
+                                    <input type="text" id="contact-postcode" name="postcode" required aria-describedby="contact-postcode-error">
+                                    <span class="error-message" id="contact-postcode-error" aria-live="polite"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-serviceType">Service Type *</label>
+                                    <select id="contact-serviceType" name="serviceType" required aria-describedby="contact-serviceType-error">
+                                        <option value="">Select a service</option>
+                                        <option value="general-pest">General Pest Control</option>
+                                        <option value="termite">Termite Inspection & Treatment</option>
+                                        <option value="spider">Spider Control</option>
+                                        <option value="ant">Ant Control</option>
+                                        <option value="cockroach">Cockroach Control</option>
+                                        <option value="rodent">Rodent Control</option>
+                                        <option value="wasp">Wasp & Bee Removal</option>
+                                        <option value="flea">Flea Treatment</option>
+                                        <option value="other">Other (specify in message)</option>
+                                    </select>
+                                    <span class="error-message" id="contact-serviceType-error" aria-live="polite"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="contact-preferredDate">Preferred Date</label>
+                                    <input type="date" id="contact-preferredDate" name="preferredDate" aria-describedby="contact-preferredDate-error">
+                                    <span class="error-message" id="contact-preferredDate-error" aria-live="polite"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your pest problem..."></textarea>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="contact-consent" name="consent" required aria-describedby="contact-consent-error">
+                                    <span class="checkbox-custom"></span>
+                                    I agree to receive communications and understand the privacy policy *
+                                </label>
+                                <span class="error-message" id="contact-consent-error" aria-live="polite"></span>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i data-feather="send"></i>
+                                    Send Message
+                                </button>
+                                <a href="tel:1300737849" class="btn btn-secondary">
+                                    <i data-feather="phone"></i>
+                                    Call Now
+                                </a>
+                            </div>
+                            
+                            <div class="form-status" id="contact-form-status" aria-live="assertive"></div>
+                        </form>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="contact-info-container">
+                        <div class="contact-info-card">
+                            <h3>Business Hours</h3>
+                            <div class="info-item">
+                                <i data-feather="clock"></i>
+                                <div>
+                                    <p><strong>Monday to Saturday</strong><br>8:00 AM - 6:00 PM</p>
+                                    <p><strong>Emergency Service</strong><br>Available 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <h3>Contact Details</h3>
+                            <div class="info-item">
+                                <i data-feather="phone"></i>
+                                <div>
+                                    <p><strong>Phone</strong></p>
+                                    <p><a href="tel:1300737849">1300 737 849</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i data-feather="mail"></i>
+                                <div>
+                                    <p><strong>Email</strong></p>
+                                    <p><a href="mailto:hello@pestguardpro.com.au">hello@pestguardpro.com.au</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <h3>Follow Us</h3>
+                            <div class="social-links">
+                                <a href="#" aria-label="Facebook" class="social-link">
+                                    <i data-feather="facebook"></i>
+                                </a>
+                                <a href="#" aria-label="Instagram" class="social-link">
+                                    <i data-feather="instagram"></i>
+                                </a>
+                                <a href="#" aria-label="LinkedIn" class="social-link">
+                                    <i data-feather="linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <h3>Licensing</h3>
+                            <div class="info-item">
+                                <i data-feather="shield-check"></i>
+                                <div>
+                                    <p><strong>ABN:</strong> 12 345 678 901</p>
+                                    <p><strong>License:</strong> PRC-2024-001</p>
+                                    <p>Fully insured & certified</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PestGuard Pro</h3>
+                    <p>Sydney's trusted pest control experts since 2009. Professional, safe, and effective solutions for all your pest problems.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="/services/general-pest">General Pest Control</a></li>
+                        <li><a href="/services/termite">Termite Treatment</a></li>
+                        <li><a href="/services/spider">Spider Control</a></li>
+                        <li><a href="/services/ant">Ant Control</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Phone: <a href="tel:1300737849">1300 737 849</a></p>
+                    <p>Email: <a href="mailto:hello@pestguardpro.com.au">hello@pestguardpro.com.au</a></p>
+                    <p>ABN: 12 345 678 901</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 PestGuard Pro. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="static/js/location-checker.js"></script>
+    <script src="static/js/main.js"></script>
+    <script>
+        // Initialize feather icons and ensure everything loads properly
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.feather) {
+                feather.replace();
+            }
+            
+            // Debug: Test if sections exist
+            console.log('Checking sections:');
+            ['home', 'about', 'services', 'blogs', 'locations', 'contact'].forEach(id => {
+                const element = document.getElementById(id);
+                console.log(`Section #${id}:`, element ? 'Found' : 'NOT FOUND');
+            });
+            
+            // Debug: Test navigation links
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            console.log(`Found ${navLinks.length} navigation links`);
+            
+            // Backup smooth scrolling in case main.js fails to load
+            if (!window.smoothScrollingInitialized) {
+                document.querySelectorAll('a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        const href = this.getAttribute('href');
+                        if (href === '#') return;
+                        
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            const navbar = document.querySelector('.navbar');
+                            const offset = navbar ? navbar.offsetHeight + 30 : 100;
+                            const targetPos = target.offsetTop - offset;
+                            
+                            window.scrollTo({
+                                top: Math.max(0, targetPos),
+                                behavior: 'smooth'
+                            });
+                            
+                            console.log(`Backup scroll to ${href} at position ${targetPos}`);
+                        }
+                    });
+                });
+                console.log('Backup smooth scrolling initialized');
+            }
+        });
+    </script>
+</body>
+</html>
